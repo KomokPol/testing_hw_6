@@ -1,0 +1,8 @@
+.venv/
+.idea/
+__pycache__/
+*.pyc
+.pytest_cache/
+.pyrefly_cache/
+server/accounts.*
+reports/server.log
