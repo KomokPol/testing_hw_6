@@ -1,6 +1,5 @@
 import os
 import time
-import socket
 import pytest
 from subprocess import Popen, PIPE, STDOUT, TimeoutExpired
 from pathlib import Path
@@ -9,15 +8,21 @@ from uuid import uuid4
 from ru.hse.client.Client import Client
 
 
-def _wait_port(host: str, port: int, timeout_s: float = 10.0) -> None:
-    deadline = time.time() + timeout_s
-    while time.time() < deadline:
-        try:
-            with socket.create_connection((host, port), timeout=0.3):
-                return
-        except OSError:
-            time.sleep(0.1)
-    raise RuntimeError(f"Server did not start on {host}:{port} within {timeout_s}s")
+def _wait_server(process, log_path: Path, timeout_s: float = 30.0) -> None:
+    deadline = time.monotonic() + timeout_s
+    ready_message = "Server is running on http://localhost:7000"
+    while time.monotonic() < deadline:
+        log = log_path.read_text(encoding="utf-8", errors="replace")
+        exit_code = process.poll()
+        if exit_code is not None:
+            raise RuntimeError(
+                f"Server exited with code {exit_code} before readiness\n{log}"
+            )
+        if ready_message in log:
+            return
+        time.sleep(0.1)
+    log = log_path.read_text(encoding="utf-8", errors="replace")
+    raise RuntimeError(f"Server routes were not ready within {timeout_s}s\n{log}")
 
 
 class TestServerClientSystem:
@@ -44,7 +49,7 @@ class TestServerClientSystem:
                 text=True,
             )
             try:
-                _wait_port("127.0.0.1", 7000, timeout_s=30)
+                _wait_server(process, log_path, timeout_s=30)
                 yield "local-server"
             finally:
                 try:
