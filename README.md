@@ -6,6 +6,7 @@
 
 - [Аналитический отчёт](reports/report.md)
 - [Результаты локальной проверки](reports/static-analysis.md)
+- [Результаты GitHub Actions](reports/ci-static-analysis.md)
 - [Исходные результаты](reports/before)
 - [Дополнительный анализ тестов](reports/tests)
 

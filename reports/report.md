@@ -6,6 +6,12 @@
 
 Проверка выполнена локально на Windows с Python 3.12 и JDK 26
 
+GitHub Actions также прошёл на Linux с Python 3.12.16 и Java 21
+
+[Отчёт GitHub Actions](ci-static-analysis.md) подтверждает семь кодов возврата 0 и результат 71 passed за 6,78 секунды
+
+Проверен коммит `a998792eb653db26448cdf6a30d52d6994a5f55d`
+
 [Репозиторий](https://github.com/KomokPol/testing_hw_6) | [GitHub Actions](https://github.com/KomokPol/testing_hw_6/actions) | [Полный вывод проверки](static-analysis.md)
 
 ## До и после исправлений
@@ -181,4 +187,6 @@ Workflow запускается на push и pull_request, проверки вы
 
 Отчёт публикуется в Summary и artifact static-analysis-report, сохранение отчёта после ошибки не делает проверку успешной
 
-Здесь приведены локальные результаты, итог CI нужно смотреть в GitHub Actions
+Локальный вывод сохранён в static-analysis.md, результат GitHub Actions сохранён отдельно в ci-static-analysis.md
+
+После следующих изменений новый результат CI нужно проверить во вкладке Actions
